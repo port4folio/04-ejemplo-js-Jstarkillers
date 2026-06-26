@@ -85,3 +85,39 @@ function guardarTarea() {
     listarTareas(tareas); // llama a la funcion listarTareas para mostrar las tareas en el ul
     modalEditar.hide(); // oculta el modal
 }
+let modalEliminar = new bootstrap.Modal(
+    document.getElementById("modalEliminar")
+); // crea un modal de bootstrap a partir del id modalEliminar del html
+let indiceEliminar = 0; // variable que guarda la posicion de la tarea a eliminar
+let btnEliminar = document.getElementById("btnEliminar");
+btnEliminar.addEventListener("click", eliminarTarea);
+function eliminarTarea() {
+    // funcion que busca la tarea para eliminar
+    let tareaBuscada = document.getElementById("tarea").value; // captura el valor del input tarea
+    let i = tareas.findIndex((tarea) => tarea === tareaBuscada); // busca la tarea en el arreglo de tareas
+    if (i === -1) {
+        // si no se encontro la tarea
+        Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "No se encontro tarea para eliminar, ingrese una existente!",
+            footer: "",
+        });
+    } else {
+        // si se encontro la tarea
+        indiceEliminar = i; // guarda la posicion de la tarea a eliminar
+        let tituloModal = document.getElementById("modalEliminarLabel"); // captura el titulo del modal
+        tituloModal.textContent = "Eliminando " + tareas[i]; // le asigna el texto del titulo
+        modalEliminar.show(); // muestra el modal
+    }
+}
+
+let btnDelete = document.getElementById("btnDelete"); // captura el boton eliminar del modal
+btnDelete.addEventListener("click", deleteTarea); // agrega un evento click al boton eliminar
+
+// funcion que elimina la tarea
+function deleteTarea() {
+    modalEliminar.hide(); // oculta el modal
+    tareas.splice(indiceEliminar, 1); // elimina la tarea del arreglo
+    listarTareas(tareas); // llama a la funcion listarTareas para mostrar las tareas en el ul
+}
