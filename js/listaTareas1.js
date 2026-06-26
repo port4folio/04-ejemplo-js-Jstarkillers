@@ -75,3 +75,13 @@ function buscarTareaEditar() {
         modalEditar.show(); // muestra el modal
     }
 }
+let btnGuardar = document.getElementById("btnGuardar"); // captura el boton guardar del modal
+btnGuardar.addEventListener("click", guardarTarea); // agrega un evento click al boton guardar
+
+// funcion que guarda la tarea editada
+function guardarTarea() {
+    let tarea_nueva = document.getElementById("tarea_nueva").value; // captura el valor del input tarea_nueva
+    tareas[indiceEditar] = tarea_nueva; // asigna la tarea nueva en la posicion guardada
+    listarTareas(tareas); // llama a la funcion listarTareas para mostrar las tareas en el ul
+    modalEditar.hide(); // oculta el modal
+}
